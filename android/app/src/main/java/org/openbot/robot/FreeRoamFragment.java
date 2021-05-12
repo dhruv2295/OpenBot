@@ -5,6 +5,7 @@ import static org.openbot.utils.Enums.DriveMode;
 import static org.openbot.utils.Enums.SpeedMode;
 
 import android.annotation.SuppressLint;
+import android.content.SharedPreferences;
 import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -13,6 +14,8 @@ import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.navigation.Navigation;
+import androidx.preference.PreferenceManager;
+
 import com.github.anastr.speedviewlib.components.Section;
 import com.google.android.material.internal.ViewUtils;
 import java.util.Locale;
@@ -45,6 +48,10 @@ public class FreeRoamFragment extends ControlsFragment {
 
     phoneController = PhoneController.getInstance(requireContext());
     phoneController.setView(binding.videoWindow);
+    SharedPreferences settings = PreferenceManager.getDefaultSharedPreferences(requireContext());
+    phoneController.setResolution(settings.getString("stream_resolution", "SD"));
+    phoneController.toggleVideo(settings.getBoolean("video",false));
+    phoneController.toggleAudio(settings.getBoolean("audio",false));
 
     binding.voltageInfo.setText(getString(R.string.voltageInfo, "--.-"));
     binding.controllerContainer.speedInfo.setText(getString(R.string.speedInfo, "---,---"));

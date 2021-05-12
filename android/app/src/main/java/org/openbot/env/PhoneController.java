@@ -95,6 +95,34 @@ public class PhoneController {
     handleBotEvents();
   }
 
+  public void setResolution(String resolutionString)
+  {
+    android.util.Size size;
+    switch (resolutionString)
+    {
+      case "HD":
+        size = new Size(1280, 720);
+        break;
+      case "FULL_HD":
+        size = new Size(1920, 1080);
+        break;
+      case "SD":
+      default:
+        size = new Size(640, 480);
+        break;
+    }
+
+  }
+
+  public void toggleAudio(boolean status)
+  {
+
+  }
+
+  public void toggleVideo(boolean status)
+  {
+
+  }
   public void connect(Context context) {
     ILocalConnection connection = connectionManager.getConnection();
 
