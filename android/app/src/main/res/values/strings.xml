@@ -66,6 +66,11 @@
         <item>Medium</item>
         <item>High</item>
     </string-array>
+    <string-array name="stream_resolutions">
+        <item>SD</item>
+        <item>HD</item>
+        <item>FULL_HD</item>
+    </string-array>
 
     <string name="log_setting">Log Setting</string>
     <string name="camera_facing_back">Back</string>
@@ -75,6 +80,7 @@
     <string name="no_device">No Device</string>
     <string name="data_log">Data Log</string>
     <string name="usb_connection">USB Connection</string>
+    <string name="video_stream">Video Stream Settings</string>
     <string name="camera">Camera</string>
     <string name="control">Control</string>
     <string name="battery">Battery</string>

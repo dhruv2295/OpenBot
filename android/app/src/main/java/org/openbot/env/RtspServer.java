@@ -53,7 +53,7 @@ public class RtspServer
     AndGate will run 'startServer()' if all its input conditions are met.
     This is useful if we do not know the order of the updates to the conditions.
     */
-    action = () -> startServer();
+    action = this::startServer;
     andGate = new AndGate(action);
     andGate.addCondition("connected");
     andGate.addCondition("surfaceCreated");

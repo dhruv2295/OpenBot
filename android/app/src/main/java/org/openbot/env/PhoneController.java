@@ -1,6 +1,11 @@
 package org.openbot.env;
 
 import android.content.Context;
+import android.content.SharedPreferences;
+import android.util.Size;
+
+import androidx.preference.PreferenceManager;
+
 import org.json.JSONException;
 import org.json.JSONObject;
 import org.openbot.customview.AutoFitSurfaceGlView;
@@ -62,12 +67,28 @@ public class PhoneController {
     }
   }
 
-  private void init(Context context) {
+  public void init(Context context) {
     videoServer.init(context);
     this.connectionManager = ConnectionManager.getInstance(context);
     connectionManager.getConnection().setDataCallback(new DataReceived());
+    SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(context);
+    String resolutionString = preferences.getString("stream_resolution", "SD");
+    android.util.Size size;
+    switch (resolutionString)
+    {
+      case "HD":
+        size = new Size(1280, 720);
+        break;
+      case "FULL_HD":
+        size = new Size(1920, 1080);
+        break;
+      case "SD":
+      default:
+        size = new Size(640, 480);
+        break;
+    }
     android.util.Size resolution =
-        CameraUtils.getClosestCameraResolution(context, new android.util.Size(640, 360));
+        CameraUtils.getClosestCameraResolution(context, size);
 
     videoServer.setResolution(resolution.getWidth(), resolution.getHeight());
 
